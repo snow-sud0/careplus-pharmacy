@@ -11,6 +11,7 @@ import {
   MapPin,
   Menu,
   MessageCircle,
+  Package,
   Pill,
   Phone,
   ShieldCheck,
@@ -43,22 +44,37 @@ const services: Service[] = [
   {
     icon: Pill,
     title: "Medications",
-    description: "Enquire about medication availability.",
+    description: "Medicines and everyday medication needs.",
+    action: "Browse Medicines",
+    message: "I would like to browse medicines. Please show me the available medicine categories.",
   },
   {
     icon: Baby,
     title: "Baby Products",
-    description: "Explore everyday baby-care essentials.",
+    description: "Essential products for babies and young children.",
+    action: "Explore Baby Products",
+    message: "I would like to browse baby products. Please show me the available baby product categories.",
   },
   {
     icon: HeartPulse,
     title: "Healthcare Products",
-    description: "Find everyday healthcare essentials.",
+    description: "Everyday health and personal healthcare essentials.",
+    action: "Browse Health Products",
+    message: "I would like to browse healthcare products. Please show me the available healthcare product categories.",
+  },
+  {
+    icon: Package,
+    title: "Pharmacy Products",
+    description: "Other available pharmacy and wellness essentials.",
+    action: "Explore Products",
+    message: "I would like to explore pharmacy products and health essentials. Please show me the available categories.",
   },
   {
     icon: MessageCircle,
-    title: "Pharmacy Support",
-    description: "Get help with general pharmacy enquiries.",
+    title: "Pharmacy Services",
+    description: "Learn more about CarePlus Pharmacy services.",
+    action: "View Services",
+    message: "I would like to know more about the services offered at CarePlus Pharmacy. Please show me the available services.",
   },
 ];
 
@@ -66,6 +82,8 @@ type Service = {
   icon: LucideIcon;
   title: string;
   description: string;
+  action: string;
+  message: string;
 };
 
 export const Route = createFileRoute("/")({
@@ -294,7 +312,6 @@ function Index() {
                 Let us help you check whether the product you need is available. Send us an enquiry
                 and our team can assist you.
               </p>
-              <p className="form-note">Customer enquiry form link to be added.</p>
             </div>
             <figure className="enquiry-photo reveal--image" data-reveal>
               <img
@@ -306,8 +323,11 @@ function Index() {
                 decoding="async"
               />
             </figure>
-            <EnquiryButton className="care-button--light care-button--large">
-              Enquire About a Product <ArrowUpRight aria-hidden="true" />
+            <EnquiryButton
+              className="care-button--light care-button--large"
+              message="I would like to explore pharmacy products and health essentials. Please show me the available categories."
+            >
+              Explore Products <ArrowUpRight aria-hidden="true" />
             </EnquiryButton>
           </div>
         </section>
@@ -335,9 +355,18 @@ function Index() {
                 about product availability and delivery arrangements.
               </p>
             </div>
-            <a className="text-link delivery-link" href="#contact" data-reveal>
-              Get in touch <ArrowRight aria-hidden="true" />
-            </a>
+            <button
+              className="text-link delivery-link"
+              type="button"
+              onClick={() =>
+                startCarePlusProductEnquiry(
+                  "I would like to know more about CarePlus Pharmacy's delivery service.",
+                )
+              }
+              data-reveal
+            >
+              Ask About Delivery <ArrowRight aria-hidden="true" />
+            </button>
           </div>
         </section>
 
@@ -380,8 +409,11 @@ function Index() {
                   <dd>{OPENING_HOURS}</dd>
                 </div>
               </dl>
-              <EnquiryButton className="care-button--large">
-                Enquire Now <ArrowUpRight aria-hidden="true" />
+              <EnquiryButton
+                className="care-button--large"
+                message="I would like to know more about the services offered at CarePlus Pharmacy. Please show me the available services."
+              >
+                View Services <ArrowUpRight aria-hidden="true" />
               </EnquiryButton>
             </div>
 
@@ -466,9 +498,20 @@ function Index() {
   );
 }
 
-function EnquiryButton({ children, className = "" }: { children: ReactNode; className?: string }) {
+function EnquiryButton({
+  children,
+  className = "",
+  message,
+}: {
+  children: ReactNode;
+  className?: string;
+  message?: string;
+}) {
   return (
-    <Button className={`care-button ${className}`} onClick={startCarePlusProductEnquiry}>
+    <Button
+      className={`care-button ${className}`}
+      onClick={() => startCarePlusProductEnquiry(message)}
+    >
       {children}
     </Button>
   );
@@ -481,7 +524,7 @@ function ServiceCard({ service }: { service: Service }) {
     <button
       type="button"
       className={`service-card service-card--${service.title.toLowerCase().replaceAll(" ", "-")} care-lift`}
-      onClick={startCarePlusProductEnquiry}
+      onClick={() => startCarePlusProductEnquiry(service.message)}
       data-reveal
     >
       <span className="service-card__visual" aria-hidden="true">
@@ -494,7 +537,7 @@ function ServiceCard({ service }: { service: Service }) {
         <span>{service.description}</span>
       </span>
       <span className="service-card__action">
-        Enquire <ArrowUpRight aria-hidden="true" />
+        {service.action} <ArrowUpRight aria-hidden="true" />
       </span>
     </button>
   );

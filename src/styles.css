@@ -586,7 +586,7 @@ img {
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -669,6 +669,10 @@ img {
 
 .service-card:nth-child(4) {
   transition-delay: 210ms;
+}
+
+.service-card:nth-child(5) {
+  transition-delay: 280ms;
 }
 
 .enquiry-section {
@@ -1857,6 +1861,13 @@ img {
 
 .delivery-link {
   padding: 12px 0;
+}
+
+button.delivery-link {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
 }
 
 .contact-section {

@@ -20,7 +20,7 @@ let initializationListenerInstalled = false;
 let isSendingMessages = false;
 const pendingMessages: string[] = [];
 
-const PRODUCT_ENQUIRY_MESSAGE =
+const GENERAL_ENQUIRY_MESSAGE =
   "Hi, I’d like to browse the available products at CarePlus Pharmacy.";
 
 async function sendPendingMessages() {
@@ -58,8 +58,8 @@ export function connectCarePlusBotpress() {
   });
 }
 
-export function startCarePlusProductEnquiry() {
-  pendingMessages.push(PRODUCT_ENQUIRY_MESSAGE);
+export function startCarePlusProductEnquiry(message = GENERAL_ENQUIRY_MESSAGE) {
+  pendingMessages.push(message);
 
   if (isBotpressInitialized && window.botpress) {
     window.botpress.open();
