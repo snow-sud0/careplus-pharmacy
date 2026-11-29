@@ -20,6 +20,11 @@ const BOTPRESS_STYLE_ID = "careplus-botpress-styles";
 const BOTPRESS_INJECT_URL = "https://cdn.botpress.cloud/webchat/v5.0/inject.js";
 const BOTPRESS_CONFIG_URL =
   "https://files.bpcontent.cloud/2026/11/25/01/20261125011951-VZB74AQP.js";
+const SITE_TITLE = "CarePlus Pharmacy | Your Trusted Healthcare Partner";
+const SITE_DESCRIPTION =
+  "CarePlus Pharmacy provides trusted pharmaceutical products, healthcare essentials, medication counselling and convenient delivery services across Benin City, Edo State, Nigeria.";
+const SITE_URL = "https://careplus-pharmacy-kappa.vercel.app/";
+const SOCIAL_IMAGE_URL = `${SITE_URL}careplus-pharmacy-social.png`;
 
 let botpressScriptsPromise: Promise<void> | undefined;
 
@@ -200,14 +205,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CarePlus Pharmacy" },
-      { name: "description", content: "Your community pharmacy in Benin City, Edo State." },
-      { property: "og:title", content: "CarePlus Pharmacy" },
-      { property: "og:description", content: "Your community pharmacy in Benin City, Edo State." },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:image", content: SOCIAL_IMAGE_URL },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "CarePlus Pharmacy — Your Health, Our Priority." },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { name: "twitter:image", content: SOCIAL_IMAGE_URL },
+      { name: "twitter:image:alt", content: "CarePlus Pharmacy — Your Health, Our Priority." },
+      { name: "theme-color", content: "#17623f" },
     ],
     links: [
+      { rel: "canonical", href: SITE_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",
@@ -222,7 +239,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { rel: "icon", href: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
   shellComponent: RootShell,

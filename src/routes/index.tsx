@@ -69,23 +69,6 @@ type Service = {
 };
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "CarePlus Pharmacy | Your Community Pharmacy in Benin City" },
-      {
-        name: "description",
-        content: `Visit CarePlus Pharmacy at ${PHARMACY_ADDRESS}, for medications, baby products, healthcare essentials and friendly pharmacy support.`,
-      },
-      { property: "og:title", content: "CarePlus Pharmacy | Your Health. Our Priority." },
-      {
-        property: "og:description",
-        content:
-          "Your trusted community pharmacy for medications, baby products and everyday healthcare needs in Benin City.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
   component: Index,
 });
 

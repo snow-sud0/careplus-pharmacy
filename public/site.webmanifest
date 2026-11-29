@@ -1,0 +1,21 @@
+{
+  "name": "CarePlus Pharmacy",
+  "short_name": "CarePlus",
+  "description": "CarePlus Pharmacy — Your Trusted Healthcare Partner",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#17623f",
+  "icons": [
+    {
+      "src": "/careplus-pharmacy-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/careplus-pharmacy-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
